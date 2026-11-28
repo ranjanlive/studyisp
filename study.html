@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OEC-CSD701C | Short &amp; Long Preparation Study Kit</title>
+  <link rel="stylesheet" href="study.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">OEC-CSD701C</span>
+        <div class="brand-text">
+          <h1>Short &amp; Long Prep Kit</h1>
+          <p class="subtitle">18 Step-by-Step Topics &bull; All 126 QB Questions (Q2–Q127)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <!-- Instant Language Toggle -->
+        <div class="lang-switch" role="group" aria-label="Study language">
+          <button id="btn-lang-en" class="lang-btn active" type="button">English</button>
+          <button id="btn-lang-hi" class="lang-btn" type="button">Hinglish</button>
+        </div>
+
+        <a href="index.html" class="btn btn-ghost" title="Practice 280 MCQs">
+          <span class="icon">&#9997;</span>
+          <span class="btn-label">MCQ Quiz</span>
+        </a>
+
+        <button id="btn-theme" class="btn btn-ghost" type="button" title="Toggle Light/Dark theme" aria-label="Toggle theme">
+          <span id="theme-icon">&#9790;</span>
+        </button>
+
+        <button id="btn-reset-study" class="btn btn-danger-outline" type="button" title="Reset revision progress">
+          <span class="icon">&#8635;</span>
+          <span class="btn-label">Reset</span>
+        </button>
+
+        <button id="btn-toggle-sidebar" class="btn btn-primary mobile-only" type="button">
+          <span>Topics</span>
+          <span id="mobile-topic-count" class="pill-mini">0/18</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress & Search Bar -->
+    <section class="toolbar-card" aria-label="Study progress and search">
+      <div class="progress-summary">
+        <div class="progress-text">
+          <span>Topics Revised: <strong id="stat-topics">0 / 18</strong></span>
+          <span>Questions Covered: <strong id="stat-questions">0 / 126</strong></span>
+        </div>
+        <div class="progress-track">
+          <div id="study-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="search-box-wrap">
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search topic or Q number (e.g. Q74, firewall, k-anonymity)..."
+          aria-label="Search topics or question numbers"
+        />
+        <button id="btn-clear-search" class="btn btn-ghost hidden" type="button">Clear</button>
+      </div>
+    </section>
+
+    <!-- Workspace: Sidebar Roadmap + Topic Reader -->
+    <main class="workspace">
+      <aside id="topic-sidebar" class="sidebar" aria-label="Topic roadmap">
+        <div class="sidebar-header">
+          <div>
+            <h3>Step-by-Step Roadmap</h3>
+            <p id="sidebar-sub" class="sidebar-sub">Stage 1 (Easy) &rarr; Stage 5 (Advanced)</p>
+          </div>
+          <button id="btn-close-sidebar" class="btn btn-ghost mobile-only" type="button" aria-label="Close topics">&times;</button>
+        </div>
+        <div id="roadmap-list" class="roadmap-list"></div>
+      </aside>
+
+      <section class="content-pane" aria-live="polite">
+        <div id="empty-search" class="card empty-state hidden">
+          <h2>No matching topics found</h2>
+          <p>Try searching a keyword like <strong>CIA</strong>, <strong>IDS</strong>, <strong>tokenization</strong>, or a question number like <strong>Q84</strong>.</p>
+          <button id="btn-reset-search" class="btn btn-primary" type="button">Show All 18 Topics</button>
+        </div>
+
+        <article id="topic-card" class="card topic-card">
+          <div class="topic-header">
+            <div class="topic-badges">
+              <span id="stage-badge" class="badge badge-stage">STAGE 1</span>
+              <span id="topic-num-badge" class="badge badge-neutral">Topic 1 of 18</span>
+              <span id="lang-badge" class="badge badge-lang">English</span>
+            </div>
+            <button id="btn-mark-done" class="btn-done" type="button" aria-pressed="false">
+              <span id="done-icon">&#9744;</span>
+              <span id="done-label">Mark Revised</span>
+            </button>
+          </div>
+
+          <h2 id="topic-title" class="topic-title">Loading Study Kit...</h2>
+
+          <div class="covered-qs-box">
+            <div class="covered-qs-label">
+              <span id="qs-prompt-label">Prepares you for Question Bank items (click any Q to view Question &amp; Official Answer):</span>
+            </div>
+            <div id="covered-qs-pills" class="qs-pills"></div>
+          </div>
+
+          <div id="topic-sections" class="topic-sections"></div>
+
+          <div class="topic-footer">
+            <button id="btn-prev-topic" class="btn btn-secondary" type="button">&larr; Previous Topic</button>
+            <span class="kbd-hint desktop-only">Shortcuts: &larr;/&rarr; Topics &bull; L Switch Language</span>
+            <button id="btn-next-topic" class="btn btn-primary" type="button">Next Topic &rarr;</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Backdrop for Mobile Drawer -->
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+
+  <!-- Question Bank Preview Modal -->
+  <div id="modal-qb" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="qb-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="qb-modal-title-wrap">
+          <span id="qb-modal-badge" class="badge badge-stage">Short Answer</span>
+          <h2 id="qb-modal-title">Q2</h2>
+        </div>
+        <button id="btn-close-qb" class="btn btn-ghost" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="qb-modal-question" class="qb-modal-question"></p>
+        <div class="qb-ans-controls">
+          <button id="btn-toggle-qb-ans" class="btn btn-primary" type="button">Show Official QB Answer</button>
+        </div>
+        <div id="qb-modal-answer-wrap" class="qb-answer-box hidden">
+          <h4>Official Question Bank Answer (ISP_QB.pdf)</h4>
+          <p id="qb-modal-answer"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Data + Script -->
+  <script src="study_data.js"></script>
+  <script src="study.js"></script>
+</body>
+</html>
